@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
+    />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h2 id="lottoNumber"></h2>
+    <button type="button" onclick="getLotto()">로또번호 생성기</button>
+    <script>
+      function getLotto() {
+        let lotto = [];
+
+        for (let i = 0; i < 6; i++) {
+          let lottoNumber = Math.floor(Math.random() * 45) + 1;
+          while (lotto.includes(lottoNumber)) {
+            lottoNumber = Math.floor(Math.random() * 45) + 1;
+          }
+          lotto.push(lottoNumber);
+        }
+
+        document.getElementById("lottoNumber").innerHTML =
+          lotto[0] +
+          ", " +
+          lotto[1] +
+          ", " +
+          lotto[2] +
+          ", " +
+          lotto[3] +
+          ", " +
+          lotto[4] +
+          ", " +
+          lotto[5];
+      }
+    </script>
+  </body>
+</html>
